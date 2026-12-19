@@ -17,22 +17,22 @@ private:
     std::string Account_Number;
     std::string Pin_Code;
     double Accout_Balance;
-    bool IsEmptyMode() { return (this->Mode == enMode::EmptyMode); }
+    bool IsEmpty();
+    // static clsBankClient Find_Client(std::string Account_Number);
+    // static clsBankClient Find_Client(std::string Account_Number, std::string Pin_Code);
 
 public:
-    void setAccout_Balance(double Accout_Balance);
+    static clsBankClient Find_Client(std::string Account_Number);
+    static clsBankClient Find_Client(std::string Account_Number, std::string Pin_Code);
 
+    void setAccout_Balance(double Accout_Balance);
     void setMode(enMode Mode);
     void setAccount_Number(std::string Account_Number);
     void setPin_Code(std::string Pin_Code);
-
     enMode getMode();
     std::string getAccount_Number();
     std::string getPin_Code();
     double getAccout_Balance();
-
-    void Find_Client();
-
     void Update_Client();
 
     void Add_New_Client();
@@ -44,11 +44,11 @@ public:
     void Total_Balances();
 
     void Print();
-    clsBankClient(std::string FirstName, std::string LastName,
+    clsBankClient(enMode Mode, std::string FirstName, std::string LastName,
                   std::string PhoneNumber, std::string Email,
-                  enMode Mode, std::string Pin_Code,
-                  std::string Account_Number, double Accout_Balance);
-    clsBankClient(clsPerson person, enMode Mode,
+                  std::string Pin_Code, std::string Account_Number,
+                  double Accout_Balance);
+    clsBankClient(enMode Mode, clsPerson person,
                   std::string Pin_Code, std::string Account_Number,
                   double Accout_Balance);
     clsBankClient();

@@ -5,10 +5,66 @@
 #include <iostream>
 #include <algorithm>
 #include <fstream>
+#include <cctype>
+#include <sstream>
+#include "../../../lib/MyFilesLib.h"
+#include "../../../lib/MyStringLib.h"
+
 using namespace std;
-clsBankClient::clsBankClient(string FirstName, string LastName,
+// namespace
+// {
+
+
+
+// }
+
+static clsBankClient FindClient(const string &AccountNumber)
+{
+    fstream ClientFile;
+    ClientFile.open("Bank_System/data/Client.txt", ios::in);
+    if (!ClientFile.is_open())
+    {
+        ClientFile.clear();
+        ClientFile.open("data/Client.txt", ios::in);
+    }
+    if (!ClientFile.is_open())
+        throw runtime_error("Unable to open Client.txt from the workspace or project directory");
+
+    const string SearchedAccountNumber = clsString::Trim(AccountNumber);
+    string Line;
+    while (getline(ClientFile, Line))
+    {
+        vector<string> Fields = clsString::SplitString(Line, "#//#");
+        if (Fields.size() != 7 || Fields[4] != SearchedAccountNumber)
+            continue;
+
+        try
+        {
+            size_t ParsedCharacters = 0;
+            double Balance = stod(Fields[6], &ParsedCharacters); // string to double
+            if (ParsedCharacters != Fields[6].length())
+                throw runtime_error("Invalid client balance in data/Client.txt");
+
+            return clsBankClient(clsBankClient::enMode::UpdateMode,
+                                 Fields[0], Fields[1], Fields[3], Fields[2],
+                                 Fields[5], Fields[4], Balance); // return it as object
+        }
+        catch (const invalid_argument &)
+        {
+            throw runtime_error("Invalid client balance in data/Client.txt");
+        }
+        catch (const out_of_range &)
+        {
+            throw runtime_error("Client balance is out of range in data/Client.txt");
+        }
+    }
+
+    return clsBankClient();
+}
+
+clsBankClient::clsBankClient(enMode Mode, string FirstName, string LastName,
                              string PhoneNumber, string Email,
-                             enMode Mode, string Pin_Code,
+                             string Pin_Code,
                              string Account_Number, double Accout_Balance)
     : clsPerson(FirstName, LastName, PhoneNumber, Email)
 {
@@ -17,8 +73,8 @@ clsBankClient::clsBankClient(string FirstName, string LastName,
     this->Account_Number = Account_Number;
     this->Accout_Balance = Accout_Balance;
 }
-clsBankClient::clsBankClient(clsPerson person,
-                             enMode Mode, string Pin_Code, string Account_Number,
+clsBankClient::clsBankClient(enMode Mode, clsPerson person,
+                             string Pin_Code, string Account_Number,
                              double Accout_Balance) : clsPerson(person)
 {
     this->Mode = Mode;
@@ -27,6 +83,8 @@ clsBankClient::clsBankClient(clsPerson person,
     this->Accout_Balance = Accout_Balance;
 }
 clsBankClient::clsBankClient() : Mode(enMode::EmptyMode), Accout_Balance(0) {}
+
+bool clsBankClient::IsEmpty() { return (this->Mode == enMode::EmptyMode); }
 void clsBankClient::setAccout_Balance(double Accout_Balance) { this->Accout_Balance = Accout_Balance; }
 
 void clsBankClient::setMode(enMode Mode) { this->Mode = Mode; }
@@ -38,10 +96,19 @@ string clsBankClient::getAccount_Number() { return this->Account_Number; }
 string clsBankClient::getPin_Code() { return this->Pin_Code; }
 double clsBankClient::getAccout_Balance() { return this->Accout_Balance; }
 
-void clsBankClient::Find_Client()
+clsBankClient clsBankClient::Find_Client(string Account_Number)
 {
+    return FindClient(Account_Number);
 }
-
+clsBankClient clsBankClient::Find_Client(string Account_Number, string Pin_Code)
+{
+    clsBankClient Client = Find_Client(Account_Number);
+    if ((!Client.IsEmpty()) && (Client.getPin_Code() == clsString::Trim(Pin_Code)))
+        return Client;
+    // else
+    Client.setMode(enMode::EmptyMode);
+    return Client;
+}
 void clsBankClient::Update_Client()
 {
 }
