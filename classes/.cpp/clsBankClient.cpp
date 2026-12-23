@@ -10,21 +10,31 @@
 using namespace std;
 namespace
 {
-    static filesystem::path GetClientFilePath() //
+    static filesystem::path GetClientFilePath()
     {
-        const vector<filesystem::path> FilePaths = {
-            "data/Client.txt",
-            "Bank_System/data/Client.txt",
-            "../../data/Client.txt"};
+        vector<filesystem::path> FilePaths;
+        error_code Error;
+        filesystem::path SourcePath = filesystem::absolute(filesystem::path(__FILE__), Error);
+        if (!Error)
+        {
+            filesystem::path ProjectRoot = SourcePath.parent_path().parent_path().parent_path();
+            FilePaths.push_back(ProjectRoot / "data" / "Client.txt");
+        }
+
+        const filesystem::path CurrentDirectory = filesystem::current_path();
+        FilePaths.push_back(CurrentDirectory / "data" / "Client.txt");
+        FilePaths.push_back(CurrentDirectory / "Bank_System" / "data" / "Client.txt");
+        FilePaths.push_back(CurrentDirectory / ".." / ".." / "data" / "Client.txt");
 
         for (const filesystem::path &FilePath : FilePaths)
         {
-            error_code Error;
+            Error.clear();
             if (filesystem::is_regular_file(FilePath, Error) && !Error)
                 return FilePath;
         }
 
-        throw runtime_error("Unable to locate data/Client.txt from the current directory.");
+        throw runtime_error("Unable to locate Client.txt. Current directory: " +
+                            CurrentDirectory.string());
     }
     static double _ParseBalance(const string &Field)
     {
@@ -47,11 +57,13 @@ namespace
             throw runtime_error("Invalid client balance in data/Client.txt");
         return Balance;
     }
-    static clsBankClient _ConvertLineToObject(const string &Line)
+    static clsBankClient _ConvertLineToObject(const string &Line, size_t LineNumber,
+                                               const filesystem::path &FilePath)
     {
         vector<string> Fields = clsString::SplitStringKeepEmptyParts(Line, "#//#");
         if (Fields.size() != 7)
-            throw runtime_error("Invalid client record in data/Client.txt");
+            throw runtime_error("Invalid client record at line " + to_string(LineNumber) +
+                                " in " + FilePath.string());
 
         double Balance = _ParseBalance(Fields[6]);
 
@@ -83,10 +95,12 @@ namespace
 
         vector<clsBankClient> Clients;
         string Line;
+        size_t LineNumber = 0;
         while (getline(ClientFile, Line))
         {
+            ++LineNumber;
             if (!Line.empty())
-                Clients.push_back(_ConvertLineToObject(Line));
+                Clients.push_back(_ConvertLineToObject(Line, LineNumber, FilePath));
         }
         if (ClientFile.bad())
             throw runtime_error("Failed while reading client data file: " + FilePath.string());
@@ -113,33 +127,23 @@ namespace
 
         const string SearchedAccountNumber = clsString::Trim(AccountNumber);
         string Line;
+        size_t LineNumber = 0;
         while (getline(ClientFile, Line))
         {
+            ++LineNumber;
             if (Line.empty())
                 continue;
 
             vector<string> Fields = clsString::SplitStringKeepEmptyParts(Line, "#//#");
             if (Fields.size() != 7)
-                throw runtime_error("Invalid client record in data/Client.txt");
+                throw runtime_error("Invalid client record at line " + to_string(LineNumber) +
+                                    " in " + FilePath.string());
             if (Fields[4] == SearchedAccountNumber)
-                return _ConvertLineToObject(Line);
+                return _ConvertLineToObject(Line, LineNumber, FilePath);
         }
         if (ClientFile.bad())
             throw runtime_error("Failed while reading client data file: " + FilePath.string());
         return clsBankClient();
-    }
-    void _AddDataLineToFile(string stDataLine)
-    {
-        fstream MyFile;
-        MyFile.open("Clients.txt", ios::out | ios::app);
-
-        if (MyFile.is_open())
-        {
-
-            MyFile << stDataLine << endl;
-
-            MyFile.close();
-        }
     }
 }
 bool clsBankClient::IsClientExist(const string &accountNumber)
@@ -174,7 +178,10 @@ clsBankClient::enMode clsBankClient::getMode() { return this->Mode; }
 string clsBankClient::getAccount_Number() { return this->Account_Number; }
 string clsBankClient::getPin_Code() { return this->Pin_Code; }
 double clsBankClient::getAccout_Balance() { return this->Accout_Balance; }
-
+string clsBankClient::getFullName()
+{
+    return getFirstName() + " " + getLastName();
+}
 clsBankClient clsBankClient::Find_Client(string Account_Number) { return _FindClient(Account_Number); }
 clsBankClient clsBankClient::Find_Client(string Account_Number, string Pin_Code)
 {
@@ -204,10 +211,6 @@ clsBankClient::enSave clsBankClient::save()
         }
         else
         {
-            const filesystem::path FilePath = GetClientFilePath();
-            ofstream ClientFile(FilePath, ios::out | ios::app);
-            if (!ClientFile.is_open())
-                throw runtime_error("Unable to open client data file: " + FilePath.string());
             Add_New_Client();
             this->Mode = enMode::UpdateMode;
             return enSave::enSuccessSave;
@@ -230,8 +233,14 @@ clsBankClient::enSave clsBankClient::save()
 }
 void clsBankClient::Add_New_Client()
 {
+    const filesystem::path FilePath = GetClientFilePath();
+    ofstream ClientFile(FilePath, ios::out | ios::app);
+    if (!ClientFile.is_open())
+        throw runtime_error("Unable to open client data file: " + FilePath.string());
 
-    _AddDataLineToFile(_ConvertClientObjectToLine(*this));
+    ClientFile << _ConvertClientObjectToLine(*this) << '\n';
+    if (!ClientFile)
+        throw runtime_error("Failed to write client data file: " + FilePath.string());
 }
 
 bool clsBankClient::Delete_Client()
@@ -249,10 +258,21 @@ bool clsBankClient::Delete_Client()
     return false;
 }
 
-void clsBankClient::List_Clients() {}
-
-void clsBankClient::Total_Balances()
+vector<clsBankClient> clsBankClient::GetClientsList()
 {
+    const filesystem::path FilePath = GetClientFilePath();
+    return _LoadClientDataFromFile(FilePath);
+}
+
+double clsBankClient::GetTotal_Balances()
+{
+    vector<clsBankClient> vClient = clsBankClient::GetClientsList();
+    if (vClient.size() == 0)
+        return 0;
+    double total = 0;
+    for (clsBankClient &s : vClient)
+        total += s.getAccout_Balance();
+    return total;
 }
 void clsBankClient::Print()
 {

@@ -118,7 +118,6 @@ void UpdateClient()
     clsBankClient Client = Login();
     if (Client.IsEmpty())
         return;
-
     Client.Print();
     showUpdateMenu();
     ChoiceUpdateMenu(Client);
@@ -213,11 +212,62 @@ void deleteClient()
             cout << "Deletion cancelled.\n";
     }
 }
-int main()
+void PrintClientRecordLine(clsBankClient Client)
 {
 
-    // UpdateClient();
-    // AddNewClient();
-    deleteClient();
+    cout << "| " << setw(15) << left << Client.getAccount_Number();
+    cout << "| " << setw(25) << left << Client.getFullName();
+    cout << "| " << setw(12) << left << Client.getPhoneNumber();
+    cout << "| " << setw(20) << left << Client.getEmail();
+    cout << "| " << setw(10) << left << Client.getPin_Code();
+    cout << "| " << setw(7) << left << Client.getAccout_Balance() << endl;
+}
+void ShowClientList()
+{
+    vector<clsBankClient> vClient = clsBankClient::GetClientsList();
+    cout << "\n\t\t\t\t\tClient List (" << vClient.size() << ") Client(s).";
+    cout << "\n_______________________________________________________";
+    cout << "_________________________________________\n";
+    cout << "| " << left << setw(15) << "Accout Number";
+    cout << "| " << left << setw(25) << "Client Name";
+    cout << "| " << left << setw(12) << "Phone";
+    cout << "| " << left << setw(20) << "Email";
+    cout << "| " << left << setw(10) << "Pin Code";
+    cout << "| " << left << setw(7) << "Balance";
+    cout << endl;
+    cout << "_______________________________________________________";
+    cout << "_________________________________________\n"
+         << endl;
+    if (vClient.size() == 0)
+        cout << "\t\t\t\tNo Clients Available In the System!";
+    else
+        for (clsBankClient &s : vClient)
+            PrintClientRecordLine(s);
+    vClient.clear();
+}
+void ShowTotalBalances()
+{
+    vector<clsBankClient> vClient = clsBankClient::GetClientsList();
+    if (vClient.size() == 0)
+        cout << "no client's to show total balances\n";
+    cout << "\n\t\t\t\t Total Balances List (" << vClient.size() << ") Client(s).";
+    cout << "\n__________________________________________________________\n";
+    cout << "| " << left << setw(15) << "Accout Number";
+    cout << "| " << left << setw(25) << "Client Name";
+    cout << "| " << left << setw(7) << "Balance";
+    cout << "\n__________________________________________________________\n";
+    for (clsBankClient &s : vClient)
+    {
+        cout << "| " << setw(15) << left << s.getAccount_Number();
+        cout << "| " << setw(25) << left << s.getFullName();
+        cout << "| " << setw(7) << left << s.getAccout_Balance() << endl;
+    }
+    double Total = clsBankClient::Total_Balances();
+    cout << "Total Balances: " << Total << endl;
+    cout << clsString::ConvertNumToText(Total);
+}
+int main()
+{
+    ShowTotalBalances();
     return 0;
 }
