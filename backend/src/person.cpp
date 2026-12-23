@@ -1,4 +1,4 @@
-#include "../.h/clsPerson.h"
+#include "../include/person.hpp"
 #include <stdexcept>
 #include <string>
 #include <iostream>

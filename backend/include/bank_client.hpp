@@ -1,5 +1,5 @@
 #pragma once
-#include "../.h/clsPerson.h"
+#include "person.hpp"
 #include <string>
 #include <vector>
 class clsBankClient : public clsPerson
@@ -49,7 +49,6 @@ public:
     bool Delete_Client();
     static std::vector<clsBankClient> GetClientsList();
     static double GetTotal_Balances();
-    void Print();
     clsBankClient(enMode Mode, std::string FirstName, std::string LastName, std::string PhoneNumber, std::string Email, std::string Pin_Code, std::string Account_Number, double Accout_Balance);
     clsBankClient(enMode Mode, clsPerson person, std::string Pin_Code, std::string Account_Number, double Accout_Balance);
     clsBankClient();
