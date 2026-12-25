@@ -1,51 +1,36 @@
 #pragma once
 #include <iostream>
-
-#ifdef _WIN32
-#include <windows.h>
-#endif
+#include <string>
 
 using namespace std;
 
 class clsScreen
 {
 protected:
-    static void _ClearScreen()
+    static void _ClearScreen();
+
+    // every screen starts here: clear, then draw the same centered header
+    static void _DrawScreenHeader(const string &Title, const string &SubTitle = "")
     {
-#ifdef _WIN32
-        HANDLE console = GetStdHandle(STD_OUTPUT_HANDLE);
-        CONSOLE_SCREEN_BUFFER_INFO bufferInfo;
-
-        if (console != INVALID_HANDLE_VALUE &&
-            GetConsoleScreenBufferInfo(console, &bufferInfo))
-        {
-            const COORD home = {0, 0};
-            const DWORD cellCount =
-                static_cast<DWORD>(bufferInfo.dwSize.X) *
-                static_cast<DWORD>(bufferInfo.dwSize.Y);
-            DWORD cellsWritten = 0;
-
-            if (FillConsoleOutputCharacter(
-                    console, ' ', cellCount, home, &cellsWritten) &&
-                FillConsoleOutputAttribute(
-                    console, bufferInfo.wAttributes, cellCount, home, &cellsWritten))
-            {
-                SetConsoleCursorPosition(console, home);
-                return;
-            }
-        }
-#endif
-        cout << "\x1B[3J\x1B[2J\x1B[H" << flush;
+        _ClearScreen();
+        const string Margin(37, ' '), Line(43, '=');
+        cout << Margin << Line << "\n";
+        _PrintCentered(Margin, Title);
+        if (!SubTitle.empty())
+            _PrintCentered(Margin, SubTitle);
+        cout << Margin << Line << "\n\n";
     }
 
-    static void _DrawScreenHeader(string Title, string SubTitle = "")
+    static void _Pause()
     {
-        cout << "\t\t\t\t\t______________________________________";
-        cout << "\n\n\t\t\t\t\t  " << Title;
-        if (SubTitle != "")
-        {
-            cout << "\n\t\t\t\t\t  " << SubTitle;
-        }
-        cout << "\n\t\t\t\t\t______________________________________\n\n";
+        cout << "\nPress Enter to continue...";
+        cin.get();
+    }
+
+private:
+    static void _PrintCentered(const string &Margin, const string &Text)
+    {
+        const size_t Spaces = Text.length() < 43 ? (43 - Text.length()) / 2 : 0;
+        cout << Margin << string(Spaces, ' ') << Text << "\n";
     }
 };

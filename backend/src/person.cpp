@@ -1,7 +1,6 @@
 #include "../include/person.hpp"
 #include <stdexcept>
 #include <string>
-#include <iostream>
 #include <algorithm>
 
 using namespace std;

@@ -52,4 +52,6 @@ public:
     clsBankClient(enMode Mode, std::string FirstName, std::string LastName, std::string PhoneNumber, std::string Email, std::string Pin_Code, std::string Account_Number, double Accout_Balance);
     clsBankClient(enMode Mode, clsPerson person, std::string Pin_Code, std::string Account_Number, double Accout_Balance);
     clsBankClient();
+    void Deposit(double Amount);
+    bool Withdraw(double Amount);
 };

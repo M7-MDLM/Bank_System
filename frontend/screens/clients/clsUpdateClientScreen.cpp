@@ -14,12 +14,13 @@ void clsUpdateClientScreen::Show()
     if (Client.IsEmpty())
         return;
 
+    _DrawScreenHeader("Update Client");
     clsClientCard::Show(Client);
     cout << "\n[1] Update phone number\n"
          << "[2] Update email address\n"
          << "[3] Update PIN code\n"
          << "[0] Cancel\n";
-    const enUpdateResult Choice = static_cast<clsUpdateClientScreen::enUpdateClient>(clsInputValidate::ReadIntNumberBetween(0, 3));
+    const enUpdateClient Choice = static_cast<clsUpdateClientScreen::enUpdateClient>(clsInputValidate::ReadIntNumberBetween(0, 3));
 
     switch (Choice)
     {

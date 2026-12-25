@@ -1,6 +1,5 @@
 #include "clsDeleteClientScreen.hpp"
 #include "clsClientCard.hpp"
-#include "../../../backend/include/bank_client.hpp"
 #include "../../../shared/InputValidate.h"
 #include <iostream>
 #include <string>

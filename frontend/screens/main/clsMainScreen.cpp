@@ -8,7 +8,6 @@
 #include "../users/clsManageUsersScreen.hpp"
 #include "clsEndScreen.hpp"
 #include "../../../shared/InputValidate.h"
-#include <cstdlib>
 #include <iomanip>
 #include <iostream>
 
@@ -22,63 +21,54 @@ short clsMainScreen::_ReadMainMenuOption()
 
 void clsMainScreen::_GoBackToMainMenu()
 {
-    cout << "\nPress any key to return to the main menu...\n";
-    system("pause");
+    cout << "\nPress Enter to return to the main menu...";
+    cin.get();
 }
 
 bool clsMainScreen::_PerformMainMenuOption(enMainMenuOption Option)
 {
     switch (Option){
     case enMainMenuOption::ListClients:{
-        _ClearScreen();
         clsListClientsScreen::Show();
         _GoBackToMainMenu();
         return true;
     }
     case enMainMenuOption::AddNewClient:{
-        _ClearScreen();
         clsAddClientScreen::Show();
         _GoBackToMainMenu();
         return true;
     }
     case enMainMenuOption::DeleteClient:
     {
-        _ClearScreen();
         clsDeleteClientScreen::Show();
         _GoBackToMainMenu();
         return true;
     }
     case enMainMenuOption::UpdateClient:
     {
-        _ClearScreen();
         clsUpdateClientScreen::Show();
         _GoBackToMainMenu();
         return true;
     }
     case enMainMenuOption::FindClient:
     {
-        _ClearScreen();
         clsFindClientScreen::Show();
         _GoBackToMainMenu();
         return true;
     }
     case enMainMenuOption::Transactions:
     {
-        _ClearScreen();
         clsTransactionsScreen::Show();
-        _GoBackToMainMenu();
         return true;
     }
     case enMainMenuOption::ManageUsers:
     {
-        _ClearScreen();
         clsManageUsersScreen::Show();
         _GoBackToMainMenu();
         return true;
     }
     case enMainMenuOption::Exit:
     {
-        _ClearScreen();
         clsEndScreen::Show();
         return false;
     }
@@ -91,11 +81,7 @@ void clsMainScreen::ShowMainMenu()
 {
     bool Continue = true;
     while (Continue){
-        _ClearScreen();
-        _DrawScreenHeader("\t\tMain Screen");
-        cout << setw(37) << left << "" << "===========================================\n";
-        cout << setw(37) << left << "" << "\t\t\tMain Menu\n";
-        cout << setw(37) << left << "" << "===========================================\n";
+        _DrawScreenHeader("Main Menu");
         cout << setw(37) << left << "" << "\t[1] Show Client List.\n";
         cout << setw(37) << left << "" << "\t[2] Add New Client.\n";
         cout << setw(37) << left << "" << "\t[3] Delete Client.\n";
@@ -106,7 +92,7 @@ void clsMainScreen::ShowMainMenu()
         cout << setw(37) << left << "" << "\t[8] Exit.\n";
         cout << setw(37) << left << "" << "===========================================\n";
 
-        const auto Option = static_cast<enMainMenuOption>(_ReadMainMenuOption());
+        const enMainMenuOption Option = static_cast<enMainMenuOption>(_ReadMainMenuOption());
         Continue = _PerformMainMenuOption(Option);
     }
 }

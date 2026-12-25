@@ -1,3 +1,0 @@
-C:/Users/User/Desktop/PROJECT/project abu hadhoud/bank system/Bank_System/build/cmake/CMakeFiles/bank_system.dir
-C:/Users/User/Desktop/PROJECT/project abu hadhoud/bank system/Bank_System/build/cmake/CMakeFiles/edit_cache.dir
-C:/Users/User/Desktop/PROJECT/project abu hadhoud/bank system/Bank_System/build/cmake/CMakeFiles/rebuild_cache.dir

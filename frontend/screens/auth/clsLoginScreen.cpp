@@ -8,12 +8,14 @@ using namespace std;
 clsBankClient clsLoginScreen::Login()
 {
     _DrawScreenHeader("Login");
-    string AccountNumber = clsString::ReadString("Enter account number: ");
-    while (!clsBankClient::IsClientExist(AccountNumber))
+    string AccountNumber = clsString::Trim(clsString::ReadString("Enter account number (empty to cancel): "));
+    while (!AccountNumber.empty() && !clsBankClient::IsClientExist(AccountNumber))
     {
         cout << "\nAccount number was not found.\n";
-        AccountNumber = clsString::ReadString("Enter a valid account number: ");
+        AccountNumber = clsString::Trim(clsString::ReadString("Enter a valid account number (empty to cancel): "));
     }
+    if (AccountNumber.empty())
+        return clsBankClient();
 
     clsBankClient Client = clsBankClient::Find_Client(AccountNumber);
 

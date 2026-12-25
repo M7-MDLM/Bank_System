@@ -8,14 +8,13 @@ using namespace std;
 
 void clsTotalBalancesScreen::Show()
 {
-    _DrawScreenHeader("Total Balances");
     const vector<clsBankClient> Clients = clsBankClient::GetClientsList();
+    _DrawScreenHeader("Total Balances", "(" + to_string(Clients.size()) + ") Client(s)");
 
-    cout << "\nTotal Balances List (" << Clients.size() << ") Client(s).\n";
     cout << "____________________________________________________________\n";
     cout << "| " << left << setw(15) << "Account Number";
     cout << "| " << left << setw(25) << "Client Name";
-    cout << "| " << left << setw(12) << "Balance\n";
+    cout << "| " << left << setw(12) << "Balance" << '\n';
     cout << "____________________________________________________________\n";
 
     for (clsBankClient Client : Clients)

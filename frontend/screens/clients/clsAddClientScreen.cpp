@@ -24,7 +24,14 @@ void clsAddClientScreen::Show()
 
     for (short Attempts = 3; Attempts > 0; --Attempts) // three temp time to tru to add new account number dosn't exist in file
     {
-        AccountNumber = clsString::ReadString("Enter account number: ");
+        AccountNumber = clsString::Trim(clsString::ReadString("Enter account number: "));
+        if (!clsInputValidate::IsAlphaNumeric(AccountNumber) || AccountNumber.empty())
+        {
+            cout << "Use letters and digits only.\n";
+            if (Attempts == 1)
+                return;
+            continue;
+        }
         if (!clsBankClient::IsClientExist(AccountNumber))
             break;
 
@@ -35,7 +42,6 @@ void clsAddClientScreen::Show()
 
     clsBankClient Client = clsBankClient::GetAddNewClientObject(AccountNumber);
     _ReadNewClientInfo(Client);
-    clsClientCard::Show(Client);
     switch (Client.save())
     {
     case clsBankClient::enSave::enSuccessSave:

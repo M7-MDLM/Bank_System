@@ -3,17 +3,11 @@
 #include <stdexcept>
 #include <string>
 #include <vector>
-#include <iostream>
 #include <fstream>
 #include <filesystem>
 #include "../../shared/MyStringLib.h"
 #include "../../shared/MyVectorLib.h"
 using namespace std;
-bool clsBankClient::IsClientExist(const string &accountNumber)
-{
-    clsBankClient Client1 = clsBankClient::Find_Client(accountNumber);
-    return (!Client1.IsEmpty());
-}
 clsBankClient::clsBankClient(enMode Mode, string FirstName, string LastName, string PhoneNumber, string Email, string Pin_Code, string Account_Number, double Accout_Balance)
     : clsPerson(FirstName, LastName, PhoneNumber, Email)
 {
@@ -45,6 +39,12 @@ string clsBankClient::getFullName()
 {
     return getFirstName() + " " + getLastName();
 }
+
+bool clsBankClient::IsClientExist(const string &accountNumber)
+{
+    clsBankClient Client1 = clsBankClient::Find_Client(accountNumber);
+    return (!Client1.IsEmpty());
+}
 clsBankClient clsBankClient::Find_Client(string Account_Number) { return clsClientRepository::Find(Account_Number); }
 clsBankClient clsBankClient::Find_Client(string Account_Number, string Pin_Code)
 {
@@ -55,7 +55,6 @@ clsBankClient clsBankClient::Find_Client(string Account_Number, string Pin_Code)
         return Client;
     return clsBankClient();
 }
-
 clsBankClient::enSave clsBankClient::save()
 {
     switch (Mode)
@@ -105,7 +104,6 @@ void clsBankClient::Add_New_Client()
     if (!ClientFile)
         throw runtime_error("Failed to write client data file: " + FilePath.string());
 }
-
 bool clsBankClient::Delete_Client()
 {
     const filesystem::path FilePath = clsClientRepository::GetFilePath();
@@ -120,13 +118,11 @@ bool clsBankClient::Delete_Client()
     }
     return false;
 }
-
 vector<clsBankClient> clsBankClient::GetClientsList()
 {
     const filesystem::path FilePath = clsClientRepository::GetFilePath();
     return clsClientRepository::Load(FilePath);
 }
-
 double clsBankClient::GetTotal_Balances()
 {
     vector<clsBankClient> vClient = clsBankClient::GetClientsList();
@@ -160,4 +156,18 @@ void clsBankClient::Update_Client()
 clsBankClient clsBankClient::GetAddNewClientObject(string AccountNumber)
 {
     return clsBankClient(clsBankClient::enMode::AddNewMode, "", "", "", "", "", AccountNumber, 0);
+}
+void clsBankClient::Deposit(double Amount)
+{
+    Accout_Balance += Amount;
+    save();
+}
+bool clsBankClient::Withdraw(double Amount)
+{
+    if (Amount > Accout_Balance)
+        return false;
+    // else
+    Accout_Balance -= Amount;
+    save();
+    return true;
 }

@@ -1,0 +1,25 @@
+# ninja log v7
+24	52	8199432907496891	C:/Users/User/Desktop/PROJECT/project abu hadhoud/bank system/New folder/bank_system_final/Bank_System/build/CMakeFiles/cmake.verify_globs	bf7f8bbd2fc671dc
+48	1117	8199431323919277	CMakeFiles/bank_system.dir/cmake_pch.hxx.gch	6a15676c0a10a696
+1120	1483	8199431334644601	CMakeFiles/bank_system.dir/main.cpp.obj	caaf6862d232c279
+1153	1586	8199431334972099	CMakeFiles/bank_system.dir/frontend/screens/clients/clsClientCard.cpp.obj	f069bde0b855a777
+1179	1592	8199431335234711	CMakeFiles/bank_system.dir/frontend/screens/main/clsEndScreen.cpp.obj	f32dcee244e72bea
+1134	1677	8199431334779240	CMakeFiles/bank_system.dir/backend/src/person.cpp.obj	7889da35cf18985a
+1143	2152	8199431334873033	CMakeFiles/bank_system.dir/frontend/screens/auth/clsLoginScreen.cpp.obj	ab1ec5ac2c053b60
+1168	2261	8199431335125550	CMakeFiles/bank_system.dir/frontend/screens/clients/clsListClientsScreen.cpp.obj	88a9f3875a0aa9e9
+1124	2438	8199431334687314	CMakeFiles/bank_system.dir/backend/src/bank_client.cpp.obj	a95c18e0127a226e
+2158	2601	8199431345021334	CMakeFiles/bank_system.dir/frontend/screens/users/clsManageUsersScreen.cpp.obj	fa63ec80639b3595
+1185	2648	8199431335289576	CMakeFiles/bank_system.dir/frontend/screens/main/clsMainScreen.cpp.obj	b25c87c6c04c50c1
+1129	2649	8199431334727566	CMakeFiles/bank_system.dir/backend/src/client_repository.cpp.obj	4fe0c83c4f63fc0a
+1587	2653	8199431339314092	CMakeFiles/bank_system.dir/frontend/screens/transactions/clsTotalBalancesScreen.cpp.obj	172bfc356ae13876
+1158	2735	8199431335020567	CMakeFiles/bank_system.dir/frontend/screens/clients/clsDeleteClientScreen.cpp.obj	b1ffde4a2fd481e5
+1148	2760	8199431334928181	CMakeFiles/bank_system.dir/frontend/screens/clients/clsAddClientScreen.cpp.obj	ec7a55eca231e7be
+1174	2800	8199431335180669	CMakeFiles/bank_system.dir/frontend/screens/clients/clsUpdateClientScreen.cpp.obj	aed4eea75a6dd49a
+1163	2876	8199431335070626	CMakeFiles/bank_system.dir/frontend/screens/clients/clsFindClientScreen.cpp.obj	e3338835fe835b40
+1139	2936	8199431334829176	CMakeFiles/bank_system.dir/frontend/common/clsScreen.cpp.obj	4b22a97302c62ba
+1484	3048	8199431338276061	CMakeFiles/bank_system.dir/frontend/screens/transactions/clsDepositScreen.cpp.obj	b2ada6644ddb23f4
+1593	3103	8199431339374160	CMakeFiles/bank_system.dir/frontend/screens/transactions/clsTransactionsScreen.cpp.obj	ceb51d48639b637
+1677	3132	8199431340222493	CMakeFiles/bank_system.dir/frontend/screens/transactions/clsWithDrawScreen.cpp.obj	e778b63c50efef
+475	634	8199431866404380	bank_system.exe	cef5512e78cfbd7d
+53	474	8199431862182975	CMakeFiles/bank_system.dir/shared/MyFilesLib.cpp.obj	fe793bc6f3d1ccdf
+18	45	8199435899479294	C:/Users/User/Desktop/PROJECT/project abu hadhoud/bank system/New folder/bank_system_final/Bank_System/build/CMakeFiles/cmake.verify_globs	bf7f8bbd2fc671dc
